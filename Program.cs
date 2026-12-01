@@ -1,4 +1,4 @@
-using Npgsql;
+﻿using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
@@ -20,7 +20,7 @@ await using (var conn = new NpgsqlConnection(connString))
     Console.WriteLine("[APP] Подключение к PostgreSQL успешно. Таблица orders инициализирована.");
 }
 
-app.MapGet("/", () => Results.Ok(new { version = "v1.0", status = "OK", message = "Order Service работает в Docker!" }));
+app.MapGet("/", () => Results.Ok(new { version = "v2.0", status = "OK", message = "Order Service обновлён до версии 2.0!" }));
 
 app.MapPost("/orders", async (OrderDto dto) =>
 {
